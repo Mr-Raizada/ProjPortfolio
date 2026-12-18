@@ -3,15 +3,46 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
 import styles from './Projects.module.css';
 
-// Function to generate deterministic placeholder image based on project data
-const generateProjectImage = (project) => {
-  const seed = project.title.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const colors = [
-    '6B7280', 'EF4444', '10B981', '3B82F6', 'F59E0B', '8B5CF6', 'EC4899', '06B6D4'
-  ];
-  const color = colors[seed % colors.length];
-  
-  return `https://placehold.co/600x400/${color}/white?text=${encodeURIComponent(project.title)}`;
+// Build a lightweight, self-contained SVG thumbnail showing each project's flow.
+const escapeXml = (text) => String(text).replace(/[<>&"']/g, (character) => ({
+  '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
+}[character]));
+
+const generateProjectImage = (project, index) => {
+  const nodes = project.nodes || ['Input', 'Process', 'Output'];
+  const boxWidth = 148;
+  const gap = 48;
+  const totalWidth = nodes.length * boxWidth + (nodes.length - 1) * gap;
+  const startX = (600 - totalWidth) / 2;
+
+  const grid = Array.from({ length: 7 }, (_, i) =>
+    `<path d="M0 ${80 + i * 40} H600" stroke="#ffffff" stroke-opacity="0.05"/>`
+  ).join('');
+
+  const boxes = nodes.map((node, i) => {
+    const x = startX + i * (boxWidth + gap);
+    const label = node.length > 18 ? `${node.slice(0, 17)}…` : node;
+    const connector = i < nodes.length - 1
+      ? `<path d="M${x + boxWidth + 8} 210 H${x + boxWidth + gap - 8}" stroke="#60a5fa" stroke-width="2"/>`
+        + `<polygon points="${x + boxWidth + gap - 12},204 ${x + boxWidth + gap - 4},210 ${x + boxWidth + gap - 12},216" fill="#60a5fa"/>`
+      : '';
+    return `${connector}<rect x="${x}" y="170" width="${boxWidth}" height="80" rx="14" fill="#1e293b" stroke="#475569"/>`
+      + `<text x="${x + boxWidth / 2}" y="215" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="15" font-weight="600">${escapeXml(label)}</text>`;
+  }).join('');
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">`
+    + `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">`
+    + `<stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/>`
+    + `</linearGradient></defs>`
+    + `<rect width="600" height="400" fill="url(#bg)"/>${grid}`
+    + `<text x="32" y="40" fill="#60a5fa" font-family="Arial" font-size="13" font-weight="700" letter-spacing="2">PROJECT ${String(index + 1).padStart(2, '0')}</text>`
+    + `<text x="32" y="86" fill="#f8fafc" font-family="Arial" font-size="28" font-weight="700">${escapeXml(project.title)}</text>`
+    + `<text x="32" y="118" fill="#94a3b8" font-family="Arial" font-size="14">${escapeXml(project.category)}</text>`
+    + `${boxes}`
+    + `<text x="32" y="360" fill="#64748b" font-family="Arial" font-size="13">Vipul Singh · data &amp; ai engineer</text>`
+    + `</svg>`;
+
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 const Projects = () => {
@@ -29,6 +60,7 @@ const Projects = () => {
           liveUrl: 'https://github.com/Mr-Raizada/BytePairEncoding',
           githubUrl: 'https://github.com/Mr-Raizada/BytePairEncoding',
           category: 'AI / ML',
+          nodes: ['Text corpus', 'BPE merges', 'Vocabulary'],
           features: ['BPE merge rules', 'Vocabulary building', 'Encode / decode', 'LLM fundamentals']
         },
         {
@@ -40,6 +72,7 @@ const Projects = () => {
           liveUrl: 'https://github.com/Mr-Raizada/web-scrapper',
           githubUrl: 'https://github.com/Mr-Raizada/web-scrapper',
           category: 'Data Engineering',
+          nodes: ['Web sources', 'Clean & parse', 'Analysis-ready data'],
           features: ['Automated extraction', 'Data cleaning', 'Structured export', 'Reusable scripts']
         },
         {
@@ -51,6 +84,7 @@ const Projects = () => {
           liveUrl: 'https://github.com/Mr-Raizada/guidance-for-deploying-model-context-protocol-servers-on-aws',
           githubUrl: 'https://github.com/Mr-Raizada/guidance-for-deploying-model-context-protocol-servers-on-aws',
           category: 'AI / Cloud',
+          nodes: ['AI agent', 'MCP server', 'AWS + OAuth'],
           features: ['MCP protocol', 'Containerized deployment', 'OAuth 2.0', 'Secure agent tooling']
         },
         {
@@ -62,6 +96,7 @@ const Projects = () => {
           liveUrl: 'https://proj-portfolio-eight.vercel.app',
           githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio',
           category: 'Web Development',
+          nodes: ['React', 'Vite build', 'Vercel'],
           features: ['Dark / light mode', 'Interactive sections', 'Responsive layout', 'Contact form']
         },
         {
@@ -73,14 +108,27 @@ const Projects = () => {
           liveUrl: '#',
           githubUrl: '#',
           category: 'Data Engineering',
+          nodes: ['S3 / RDS', 'Python QA', 'Step Functions'],
           features: ['10K+ SKUs / day', '40% less manual review', '25% better accuracy', 'Real-time monitoring']
+        },
+        {
+          id: 6,
+          title: 'Catalog Quality Intelligence (GCP)',
+          description: 'A learning project: Python → GCS → BigQuery → quality scoring → BigQuery ML defect classifier, benchmarked locally on 10,000 synthetic SKUs.',
+          detailedDescription: 'A GCP data-and-AI scaffold that generates 10,000 synthetic SKU records, lands them in Cloud Storage, loads them into BigQuery, scores catalog-quality dimensions, and trains a BigQuery ML classifier to predict defects. Local benchmark: 10,000 rows, 1,310 defects (13.1%), roughly 7.5 seconds end to end. The cloud run itself is pending setup.ps1 with a personal PROJECT_ID, bucket and dataset — no GCP metrics are claimed until that run is complete.',
+          technologies: ['Python', 'GCP', 'Cloud Storage', 'BigQuery', 'BigQuery ML'],
+          liveUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/gcp-catalog-quality-pipeline',
+          githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/gcp-catalog-quality-pipeline',
+          category: 'Data & AI',
+          nodes: ['GCS', 'BigQuery', 'BQ ML'],
+          features: ['10K synthetic SKUs', 'Cloud Storage + BigQuery', 'Quality scoring', 'Defect classifier']
         }
       ];
 
     // Add generated images to each project
-    return projectData.map(project => ({
+    return projectData.map((project, index) => ({
       ...project,
-      image: generateProjectImage(project)
+      image: generateProjectImage(project, index)
     }));
   }, []);
 
