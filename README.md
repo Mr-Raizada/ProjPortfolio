@@ -44,6 +44,12 @@ I build automated data-quality systems for large-scale catalogs. At Amazon's Tru
 8. **Education & Certifications**: Academic background and certifications carousel
 9. **Contact**: Contact form and social links
 
+## 🧪 Learning projects
+
+- [Catalog Quality Intelligence (GCP)](projects/gcp-catalog-quality-pipeline/README.md) — GCS → BigQuery → quality scoring → BigQuery ML, plus serving views, SQL assertions and a Looker Studio guide.
+- [ML Defect Classifier](projects/ml-defect-classifier/README.md) — leakage-free features, MLflow tracking, SHAP/importance explanations, PSI drift checks and FastAPI serving.
+- [RAG + MCP Assistant](projects/rag-mcp-assistant/README.md) — grounded policy retrieval, MCP-style tools and a labelled evaluation set.
+
 ## 🚀 Getting started
 
 ### Prerequisites

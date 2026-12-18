@@ -1,0 +1,34 @@
+[
+  {
+    "question": "What are the rules for a valid product image URL?",
+    "expected_doc": "image-requirements.md"
+  },
+  {
+    "question": "What should I do when the price is negative or the currency is unsupported?",
+    "expected_doc": "price-and-currency.md"
+  },
+  {
+    "question": "Which top-level categories are accepted in the catalog?",
+    "expected_doc": "category-coherence.md"
+  },
+  {
+    "question": "How long should a product title be and can it repeat the category name?",
+    "expected_doc": "title-guidelines.md"
+  },
+  {
+    "question": "What is the difference between a defect and a suppression?",
+    "expected_doc": "suppression-and-defects.md"
+  },
+  {
+    "question": "How should an MCP server authorize callers and limit tools?",
+    "expected_doc": "mcp-deployment-notes.md"
+  },
+  {
+    "question": "What makes a listing stale and how do I fix it?",
+    "expected_doc": "suppression-and-defects.md"
+  },
+  {
+    "question": "Why must the numeric price exclude the currency symbol?",
+    "expected_doc": "price-and-currency.md"
+  }
+]

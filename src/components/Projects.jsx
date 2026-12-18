@@ -114,14 +114,38 @@ const Projects = () => {
         {
           id: 6,
           title: 'Catalog Quality Intelligence (GCP)',
-          description: 'A learning project: Python → GCS → BigQuery → quality scoring → BigQuery ML defect classifier, benchmarked locally on 10,000 synthetic SKUs.',
+          description: 'GCP data & AI pipeline: Python → GCS → BigQuery → quality scoring → BigQuery ML, with serving views, SQL assertions and a Looker Studio guide.',
           detailedDescription: 'A GCP data-and-AI scaffold that generates 10,000 synthetic SKU records, lands them in Cloud Storage, loads them into BigQuery, scores catalog-quality dimensions, and trains a BigQuery ML classifier to predict defects. Local benchmark: 10,000 rows, 1,310 defects (13.1%), roughly 7.5 seconds end to end. The cloud run itself is pending setup.ps1 with a personal PROJECT_ID, bucket and dataset — no GCP metrics are claimed until that run is complete.',
           technologies: ['Python', 'GCP', 'Cloud Storage', 'BigQuery', 'BigQuery ML'],
           liveUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/gcp-catalog-quality-pipeline',
           githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/gcp-catalog-quality-pipeline',
           category: 'Data & AI',
           nodes: ['GCS', 'BigQuery', 'BQ ML'],
-          features: ['10K synthetic SKUs', 'Cloud Storage + BigQuery', 'Quality scoring', 'Defect classifier']
+          features: ['10K synthetic SKUs', 'Cloud Storage + BigQuery', 'SQL views + assertions', 'Looker Studio guide']
+        },
+        {
+          id: 7,
+          title: 'ML Defect Classifier',
+          description: 'Local ML engineering companion: leakage-free features, tracked training, SHAP-ready explanations, PSI drift checks and a FastAPI endpoint.',
+          detailedDescription: 'Predicts catalog defects on the same 10,000 synthetic SKUs using raw attributes only — the rule-engine scores are never fed back as features, so there is no target leakage. Compares logistic regression with a random forest (local ROC-AUC 0.9947), logs runs to MLflow with a JSON fallback, explains predictions with SHAP or built-in importances, monitors simulated drift with PSI, and serves predictions over FastAPI. Two unit tests cover the PSI implementation.',
+          technologies: ['Python', 'scikit-learn', 'MLflow', 'PSI', 'FastAPI'],
+          liveUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/ml-defect-classifier',
+          githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/ml-defect-classifier',
+          category: 'AI / ML',
+          nodes: ['Raw attributes', 'RF + baseline', 'API + drift'],
+          features: ['No target leakage', 'ROC-AUC 0.9947', 'SHAP / importance', 'PSI drift alerts']
+        },
+        {
+          id: 8,
+          title: 'RAG + MCP Assistant',
+          description: 'Grounded policy assistant with TF-IDF retrieval, MCP-style tools and a labelled evaluation set — runs locally with no API key.',
+          detailedDescription: 'A six-document synthetic policy corpus is chunked and indexed with TF-IDF. The FastAPI /ask endpoint returns extractive answers with source filenames and similarity scores, while /tools exposes MCP-shaped schemas for document search, document lookup and SKU quality scoring. An optional MCP SDK server registers the same tools over real MCP transport. Eight labelled questions give hit_rate@3 = 100% and MRR@3 = 1.000 on this small corpus.',
+          technologies: ['Python', 'TF-IDF', 'FastAPI', 'MCP', 'Evaluation'],
+          liveUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/rag-mcp-assistant',
+          githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio/tree/main/projects/rag-mcp-assistant',
+          category: 'AI / ML',
+          nodes: ['Policy docs', 'TF-IDF retrieval', 'MCP tools'],
+          features: ['Grounded answers', 'Cited sources', 'MCP tool schemas', 'Eval: 100% @3']
         }
       ];
 
