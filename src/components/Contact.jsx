@@ -106,7 +106,7 @@ const Contact = () => {
                 <MapPin size={20} className={styles.contactIcon} />
                 <div>
                   <h4>Location</h4>
-                  <p>Kolhapur, Maharashtra, India</p>
+                  <p>Bengaluru, Karnataka, India</p>
                 </div>
               </div>
             </div>

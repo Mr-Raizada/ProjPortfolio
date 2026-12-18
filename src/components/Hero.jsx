@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Download, Sparkles, BarChart3, TrendingUp, Database } from 'lucide-react';
+import { ChevronDown, Download, Sparkles, Database, Workflow, BrainCircuit } from 'lucide-react';
 import styles from './Hero.module.css';
 
 const Hero = () => {
@@ -31,7 +31,6 @@ const Hero = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 50 },
@@ -71,44 +70,43 @@ const Hero = () => {
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
         >
-          {/* Floating Data Icons */}
           <motion.div variants={fadeIn} className={styles.floatingIcons}>
             <motion.div variants={floatAnimation} className={styles.floatingIcon}>
-              <BarChart3 size={32} />
+              <Database size={32} />
             </motion.div>
             <motion.div variants={floatAnimation} className={styles.floatingIcon} style={{ animationDelay: '1s' }}>
-              <TrendingUp size={32} />
+              <Workflow size={32} />
             </motion.div>
             <motion.div variants={floatAnimation} className={styles.floatingIcon} style={{ animationDelay: '2s' }}>
-              <Database size={32} />
+              <BrainCircuit size={32} />
             </motion.div>
             <motion.div variants={floatAnimation} className={styles.floatingIcon} style={{ animationDelay: '1.5s' }}>
               <Sparkles size={32} />
             </motion.div>
           </motion.div>
-  
+
           <motion.h1 variants={fadeInUp} className={styles.heroTitle}>
             Vipul Umeshkumar Singh
           </motion.h1>
-          
+
           <motion.p variants={fadeInUp} className={styles.heroSubtitle}>
-            Insight-Focused <span className={styles.highlight}>Data Analyst</span>
+            Data &amp; <span className={styles.highlight}>AI Engineer</span>
           </motion.p>
-          
+
           <motion.p variants={fadeInUp} className={styles.heroDescription}>
-            Transforming Complex Data into <span className={styles.accentText}>Actionable Insights</span> & Strategic Visualizations
+            Building automated data-quality pipelines at Amazon · Python, SQL &amp; AWS · 10,000+ SKUs validated daily
           </motion.p>
-  
+
           <motion.div variants={fadeInUp} className={styles.heroContactInfo}>
             <span className={styles.contactItem}>
               📧 unhindered.passion@gmail.com
             </span>
             <span className={styles.contactDivider}>•</span>
             <span className={styles.contactItem}>
-              📍 Kolhapur, India
+              📍 Bengaluru, India
             </span>
           </motion.div>
-          
+
           <motion.div variants={fadeInUp} className={styles.heroActions}>
             <button
               onClick={() => scrollToSection('projects')}
@@ -116,7 +114,7 @@ const Hero = () => {
             >
               View My Work
             </button>
-            
+
             <Link
               to="/resume"
               className={`btn-secondary ${styles.heroResume}`}
@@ -126,7 +124,7 @@ const Hero = () => {
             </Link>
           </motion.div>
         </motion.div>
-        
+
         <motion.div
           className={styles.heroScrollIndicator}
           initial={{ opacity: 0 }}

@@ -21,69 +21,58 @@ const Projects = () => {
       const projectData = [
         {
           id: 1,
-          title: 'Nutrition Chart Website',
-          description: 'Interactive nutrition information website built with HTML, CSS, and React integration. Features responsive design and data visualization of nutritional content.',
-          detailedDescription: 'A comprehensive nutrition information platform that allows users to explore detailed nutritional data for various foods. The website features interactive charts, search functionality, and mobile-responsive design. Users can filter foods by category, view nutritional breakdowns, and compare different food items side by side.',
-          technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'Chart.js', 'API Integration'],
-          liveUrl: 'https://github.com/Mr-Raizada/Nutrition-Chart',
-          githubUrl: 'https://github.com/Mr-Raizada/Nutrition-Chart',
-          category: 'Web Development',
-          features: ['Responsive Design', 'Interactive Charts', 'Search & Filter', 'Nutrition Data Visualization', 'Mobile Optimization']
+          title: 'BytePairEncoding',
+          description: 'Python implementation of BPE tokenization, the core tokenization algorithm behind many large language models.',
+          detailedDescription: 'A from-scratch implementation of Byte Pair Encoding in Python. BPE is the tokenization algorithm used by many LLMs to compress text into subword units. The project explores merge rules, vocabulary building, and encoding/decoding round-trips, and serves as a hands-on foundation for working with LLM pipelines.',
+          technologies: ['Python', 'NLP', 'Tokenization', 'LLM fundamentals'],
+          liveUrl: 'https://github.com/Mr-Raizada/BytePairEncoding',
+          githubUrl: 'https://github.com/Mr-Raizada/BytePairEncoding',
+          category: 'AI / ML',
+          features: ['BPE merge rules', 'Vocabulary building', 'Encode / decode', 'LLM fundamentals']
         },
         {
           id: 2,
-          title: 'Quiz Application',
-          description: 'Interactive quiz platform with multiple question formats, scoring system, and responsive design. Built with modern web technologies.',
-          detailedDescription: 'A feature-rich quiz application that supports multiple question types including multiple choice, true/false, and fill-in-the-blank. Includes timer functionality, scoring system, progress tracking, and detailed results analysis. The app provides an engaging user experience with smooth animations and intuitive navigation.',
-          technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'React Router', 'Local Storage'],
-          liveUrl: 'https://github.com/Mr-Raizada/Quiz-Application',
-          githubUrl: 'https://github.com/Mr-Raizada/Quiz-Application',
-          category: 'Web Development',
-          features: ['Multiple Question Types', 'Timer Functionality', 'Score Tracking', 'Progress Indicators', 'Responsive Design']
+          title: 'Web Scraper',
+          description: 'Python data-collection tooling for automated extraction and downstream analysis.',
+          detailedDescription: 'A Python scraping utility that collects structured data from web sources and prepares it for analysis. Built as part of an MCA coursework project on web scraping systems, it focuses on reliable extraction, cleaning, and export into analysis-ready formats.',
+          technologies: ['Python', 'Requests', 'BeautifulSoup', 'Data cleaning'],
+          liveUrl: 'https://github.com/Mr-Raizada/web-scrapper',
+          githubUrl: 'https://github.com/Mr-Raizada/web-scrapper',
+          category: 'Data Engineering',
+          features: ['Automated extraction', 'Data cleaning', 'Structured export', 'Reusable scripts']
         },
         {
           id: 3,
-          title: 'Tribute Page',
-          description: 'Responsive tribute page honoring notable figures, featuring clean design, smooth animations, and mobile-first approach.',
-          detailedDescription: 'An elegant tribute page dedicated to inspirational figures, featuring a modern design with smooth scroll animations, parallax effects, and responsive layout. The page includes biographical information, achievements timeline, and multimedia content with careful attention to typography and visual hierarchy.',
-          technologies: ['HTML', 'CSS', 'JavaScript', 'CSS Animations', 'Responsive Design'],
-          liveUrl: 'https://github.com/Mr-Raizada/Tribute-Page',
-          githubUrl: 'https://github.com/Mr-Raizada/Tribute-Page',
-          category: 'Web Development',
-          features: ['Parallax Effects', 'Smooth Animations', 'Timeline Display', 'Responsive Layout', 'Modern Design']
+          title: 'MCP Servers on AWS',
+          description: 'Containerized Model Context Protocol server deployment guidance on AWS.',
+          detailedDescription: 'Explores AWS guidance for securely running Model Context Protocol (MCP) servers using a containerized architecture with industry-standard OAuth 2.0 authorization. Relevant to building secure tool-using AI agents and agentic workflows.',
+          technologies: ['MCP', 'AWS', 'Containers', 'OAuth 2.0', 'TypeScript'],
+          liveUrl: 'https://github.com/Mr-Raizada/guidance-for-deploying-model-context-protocol-servers-on-aws',
+          githubUrl: 'https://github.com/Mr-Raizada/guidance-for-deploying-model-context-protocol-servers-on-aws',
+          category: 'AI / Cloud',
+          features: ['MCP protocol', 'Containerized deployment', 'OAuth 2.0', 'Secure agent tooling']
         },
         {
           id: 4,
-          title: 'Data Analysis Projects',
-          description: 'Various data analysis projects including statistical modeling, data cleaning, and visualization using Python and R.',
-          detailedDescription: 'A collection of data analysis projects showcasing expertise in statistical analysis, data cleaning, and visualization. Includes projects on customer segmentation, sales forecasting, and market trend analysis. Utilizes advanced statistical techniques and creates insightful visualizations to communicate complex data findings effectively.',
-          technologies: ['Python', 'R', 'Excel', 'Tableau', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-          liveUrl: '#',
-          githubUrl: 'https://github.com/Mr-Raizada',
-          category: 'Data Analysis',
-          features: ['Statistical Modeling', 'Data Cleaning', 'Data Visualization', 'Predictive Analytics', 'Report Generation']
+          title: 'Portfolio Website',
+          description: 'Responsive React + Vite portfolio site with dark/light mode and interactive sections.',
+          detailedDescription: 'A modern, responsive personal portfolio built with React and Vite. Features Framer Motion animations, a dark/light theme toggle, expandable experience details, project modals, skill filters, and a working contact form. Deployed on Vercel.',
+          technologies: ['React', 'Vite', 'Framer Motion', 'CSS Modules'],
+          liveUrl: 'https://proj-portfolio-eight.vercel.app',
+          githubUrl: 'https://github.com/Mr-Raizada/ProjPortfolio',
+          category: 'Web Development',
+          features: ['Dark / light mode', 'Interactive sections', 'Responsive layout', 'Contact form']
         },
         {
           id: 5,
-          title: 'Automated Quality Assessment System',
-          description: 'Designed and implemented automated quality assessment systems with multi-dimensional scoring mechanisms for data evaluation.',
-          detailedDescription: 'A comprehensive quality assessment framework that automates the evaluation of data quality across multiple dimensions including accuracy, completeness, consistency, and timeliness. The system generates detailed quality reports, identifies areas for improvement, and provides actionable insights for data governance.',
-          technologies: ['Python', 'Excel', 'Process Automation', 'Quality Systems', 'Data Validation', 'Reporting'],
+          title: 'Catalog Data Quality Pipeline',
+          description: 'Automated data-quality assessments at Amazon: 10,000+ SKUs validated daily, 40% less manual review time.',
+          detailedDescription: 'Built Python-based automated data-quality assessments and AWS Step Functions pipelines to validate catalog SKUs against Amazon Listing Guidelines at scale. Designed multi-dimensional scoring frameworks for data integrity and real-time monitoring of Detail Page defects and listing suppressions. Improved data accuracy by 25%.',
+          technologies: ['Python', 'SQL', 'AWS Step Functions', 'S3', 'RDS', 'Data quality'],
           liveUrl: '#',
           githubUrl: '#',
-          category: 'Process Automation',
-          features: ['Multi-dimensional Scoring', 'Automated Reporting', 'Quality Metrics', 'Data Validation', 'Performance Monitoring']
-        },
-        {
-          id: 6,
-          title: 'Competitive Statistics Platform',
-          description: 'Platform for generating and analyzing competitive statistics content with social media integration and trend analysis.',
-          detailedDescription: 'A sophisticated platform for analyzing competitive statistics across various domains. Features include real-time data processing, trend analysis, social media integration, and comprehensive reporting. The platform helps users identify patterns, track performance metrics, and make data-driven decisions.',
-          technologies: ['Data Analysis', 'Statistics', 'Content Creation', 'Trend Analysis', 'Social Media API', 'Data Visualization'],
-          liveUrl: '#',
-          githubUrl: '#',
-          category: 'Data Analytics',
-          features: ['Real-time Analysis', 'Trend Identification', 'Social Integration', 'Custom Reports', 'Performance Tracking']
+          category: 'Data Engineering',
+          features: ['10K+ SKUs / day', '40% less manual review', '25% better accuracy', 'Real-time monitoring']
         }
       ];
 

@@ -31,7 +31,7 @@ const Footer = () => {
             <div className={styles.footerInfo}>
               <h3 className={styles.footerTitle}>Vipul Umeshkumar Singh</h3>
               <p className={styles.footerDescription}>
-                Insight-Focused Data Analyst | Transforming Data into Actionable Insights
+                Data &amp; AI Engineer at Amazon | Python, SQL &amp; AWS data pipelines
               </p>
             </div>
             
