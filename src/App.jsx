@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Dashboard from './components/Dashboard';
+import ScrollProgress from './components/ScrollProgress';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -16,6 +18,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <Dashboard />
       <About />
       <Skills />
       <Projects />
@@ -55,6 +58,7 @@ function App() {
           
           {/* Main Content */}
           <div className="relative z-10">
+            <ScrollProgress />
             <Header />
             <main>
               <Routes>

@@ -16,6 +16,7 @@ const generateProjectImage = (project) => {
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('All');
 
   const projects = useMemo(() => {
       const projectData = [
@@ -83,6 +84,11 @@ const Projects = () => {
     }));
   }, []);
 
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const filteredProjects = activeFilter === 'All'
+    ? projects
+    : projects.filter((project) => project.category === activeFilter);
+
   const openProject = (project) => {
     setSelectedProject(project);
   };
@@ -128,6 +134,27 @@ const Projects = () => {
           Projects
         </motion.h2>
 
+        <motion.div className={styles.filterBar} aria-label="Filter projects by category">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`${styles.filterButton} ${
+                activeFilter === category ? styles.filterActive : ''
+              }`}
+              onClick={() => setActiveFilter(category)}
+              aria-pressed={activeFilter === category}
+            >
+              {category}
+              <span className={styles.filterCount}>
+                {category === 'All'
+                  ? projects.length
+                  : projects.filter((p) => p.category === category).length}
+              </span>
+            </button>
+          ))}
+        </motion.div>
+
         <motion.div 
           className={styles.projectsGrid}
           initial="hidden"
@@ -135,11 +162,12 @@ const Projects = () => {
           viewport={{ once: true }}
           variants={staggerChildren}
         >
-          {projects.map((project, index) => (
+          {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               className={styles.projectCard}
               variants={fadeInUp}
+              layout
               whileHover={{ y: -5 }}
               onClick={() => openProject(project)}
             >
@@ -147,12 +175,30 @@ const Projects = () => {
                 <img src={project.image} alt={project.title} />
                 <div className={styles.projectOverlay}>
                   <div className={styles.projectActions}>
-                    <button className={styles.actionBtn}>
-                      <ExternalLink size={18} />
-                    </button>
-                    <button className={styles.actionBtn}>
-                      <Github size={18} />
-                    </button>
+                    {project.liveUrl !== '#' && (
+                      <a
+                        className={styles.actionBtn}
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title}`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
+                    {project.githubUrl !== '#' && (
+                      <a
+                        className={styles.actionBtn}
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} on GitHub`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Github size={18} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
