@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Award, BarChart3, Code2, CornerDownLeft, Download, FileText, FolderOpen,
@@ -28,6 +28,7 @@ const CommandPalette = () => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+  const triggerRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -39,18 +40,29 @@ const CommandPalette = () => {
     );
   }, [query]);
 
+  const close = useCallback(() => {
+    setOpen(false);
+    setQuery('');
+    triggerRef.current?.focus();
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setOpen((previous) => !previous);
-      } else if (event.key === 'Escape') {
-        setOpen(false);
+        if (open) {
+          close();
+        } else {
+          setOpen(true);
+        }
+      } else if (event.key === 'Escape' && open) {
+        event.preventDefault();
+        close();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [open, close]);
 
   useEffect(() => {
     if (open) {
@@ -65,11 +77,6 @@ const CommandPalette = () => {
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
-
-  const close = () => {
-    setOpen(false);
-    setQuery('');
-  };
 
   const runCommand = (command) => {
     close();
@@ -112,6 +119,7 @@ const CommandPalette = () => {
   };
 
   const onInputKeyDown = (event) => {
+    if (!results.length) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setSelectedIndex((index) => Math.min(index + 1, results.length - 1));
@@ -127,10 +135,13 @@ const CommandPalette = () => {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.trigger}
         onClick={() => setOpen(true)}
         aria-label="Open command palette"
+        aria-haspopup="dialog"
+        aria-expanded={open}
       >
         <Search size={16} />
         <span>Quick jump</span>
@@ -157,13 +168,18 @@ const CommandPalette = () => {
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={onInputKeyDown}
                 aria-label="Search commands"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="command-listbox"
+                aria-autocomplete="list"
+                aria-activedescendant={results[selectedIndex] ? `command-${results[selectedIndex].id}` : undefined}
               />
               <button type="button" className={styles.close} onClick={close} aria-label="Close command palette">
                 <X size={18} />
               </button>
             </div>
 
-            <div className={styles.results} role="listbox">
+            <div id="command-listbox" className={styles.results} role="listbox" aria-label="Commands">
               {results.length === 0 ? (
                 <p className={styles.noResults}>No matches. Try “projects” or “resume”.</p>
               ) : (
@@ -172,6 +188,7 @@ const CommandPalette = () => {
                   return (
                     <button
                       key={command.id}
+                      id={`command-${command.id}`}
                       type="button"
                       role="option"
                       aria-selected={index === selectedIndex}
